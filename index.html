@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Kittu ❤️</title>
+  <meta name="description" content="A romantic rose experience, made with love for Kittu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Rose Image (fixed background) -->
+  <div id="rose-container">
+    <img src="/rose.png" alt="A beautiful glazed-glass pink rose" id="rose-image" />
+  </div>
+
+  <!-- Floating Hearts Overlay -->
+  <canvas id="hearts-canvas"></canvas>
+
+  <!-- Scrollable Content Sections -->
+  <div id="scroll-container">
+
+    <!-- Section 0: Hero / Intro -->
+    <section class="scroll-section hero-section" id="section-hero">
+      <div class="hero-content">
+        <p class="hero-subtitle">Swipe up... this one's just for you.</p>
+        <div class="scroll-indicator">
+          <span class="scroll-arrow">↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Monsoon & Presence -->
+    <section class="scroll-section card-section" id="section-1">
+      <div class="floating-card card-left" data-card="1">
+        <p class="card-text">"Every time it pours outside, I stop checking the weather and just check my screen for you."</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Safe Harbor -->
+    <section class="scroll-section card-section" id="section-2">
+      <div class="floating-card card-right" data-card="2">
+        <p class="card-text">"You say you overthink everything, but you're honestly the only thought I never want to clear."</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Distance & Journey -->
+    <section class="scroll-section card-section" id="section-3">
+      <div class="floating-card card-left" data-card="3">
+        <p class="card-text">"No cancelled trains or distance could ever change my favorite destination."</p>
+      </div>
+    </section>
+
+    <!-- Section 4: Playful Teasing -->
+    <section class="scroll-section card-section" id="section-4">
+      <div class="floating-card card-right" data-card="4">
+        <p class="card-text">"Even when you're acting like a sleepy, grumpy cat—you're still my favorite person."</p>
+      </div>
+    </section>
+
+    <!-- Section 5: Affirmation -->
+    <section class="scroll-section card-section" id="section-5">
+      <div class="floating-card card-left" data-card="5">
+        <p class="card-text">"You don't need a query or a formula to figure it out—the answer was always you."</p>
+      </div>
+    </section>
+
+    <!-- Footer / Finale -->
+    <section class="scroll-section footer-section" id="section-footer">
+      <div class="footer-content">
+        <p class="footer-message">Love you kittu <span class="heart-glow">❤️</span></p>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

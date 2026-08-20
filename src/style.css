@@ -1,0 +1,330 @@
+/* ===========================
+   Design System - Rose Landing
+   =========================== */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  /* Colors */
+  --color-blush-highlight: #FFF5F7;
+  --color-midtone: #FCE4EC;
+  --color-deep-edge: #F8BBD0;
+  --color-rose-primary: #FF4D6D;
+  --color-rose-surface: #FF8DA1;
+  --color-typography: #4A0E17;
+  --color-accent: #E91E63;
+  --color-accent-hot: #FF1744;
+  --color-glass-bg: rgba(255, 255, 255, 0.45);
+  --color-glass-border: rgba(255, 255, 255, 0.75);
+  --color-card-shadow: rgba(233, 30, 99, 0.08);
+  --color-card-inset: rgba(255, 255, 255, 0.6);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --section-height: 100vh;
+  --card-max-width: 420px;
+  --card-padding: 1.5rem 1.75rem;
+  --card-radius: 20px;
+
+  /* Glass */
+  --glass-blur: 14px;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-typography);
+  background: linear-gradient(
+    170deg,
+    var(--color-blush-highlight) 0%,
+    var(--color-midtone) 40%,
+    var(--color-deep-edge) 100%
+  );
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Rose Image Container ---------- */
+#rose-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#rose-image {
+  height: 85vh;
+  max-height: 900px;
+  width: auto;
+  object-fit: contain;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+#rose-image.loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- Hearts Canvas ---------- */
+#hearts-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- Scroll Container ---------- */
+#scroll-container {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ---------- Scroll Sections ---------- */
+.scroll-section {
+  min-height: var(--section-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  pointer-events: none;
+}
+
+/* ---------- Hero Section ---------- */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 8vh;
+}
+
+.hero-content {
+  text-align: center;
+  opacity: 0;
+  animation: fadeInUp 1.6s ease-out 0.8s forwards;
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--color-typography);
+  opacity: 0.85;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.6);
+}
+
+.scroll-indicator {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.scroll-arrow {
+  font-size: 1.4rem;
+  color: var(--color-accent);
+  animation: bounceArrow 2s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Card Section ---------- */
+.card-section {
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+}
+
+/* ---------- Floating Glass Cards ---------- */
+.floating-card {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--card-radius);
+  box-shadow:
+    0 10px 30px var(--color-card-shadow),
+    0 1px 3px var(--color-card-inset) inset;
+  padding: var(--card-padding);
+  max-width: var(--card-max-width);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: box-shadow 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.floating-card:hover {
+  box-shadow:
+    0 16px 44px rgba(233, 30, 99, 0.14),
+    0 1px 3px var(--color-card-inset) inset;
+}
+
+.card-text {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-typography);
+  font-style: italic;
+}
+
+/* Desktop: alternating left/right positioning */
+@media (min-width: 768px) {
+  .card-section {
+    justify-content: flex-start;
+    padding: 0 5vw;
+  }
+
+  .card-left {
+    margin-right: auto;
+    margin-left: 5vw;
+  }
+
+  .card-right {
+    margin-left: auto;
+    margin-right: 5vw;
+  }
+
+  .card-text {
+    font-size: 1.375rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.125rem;
+  }
+}
+
+/* Mobile: centered cards below rose */
+@media (max-width: 767px) {
+  .card-section {
+    align-items: flex-end;
+    padding-bottom: 6vh;
+  }
+
+  .floating-card {
+    max-width: 90vw;
+    margin: 0 auto;
+  }
+
+  #rose-image {
+    height: 65vh;
+    max-height: 500px;
+  }
+}
+
+/* ---------- Footer Section ---------- */
+.footer-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-content {
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.9);
+  will-change: transform, opacity;
+}
+
+.footer-message {
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-typography);
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 768px) {
+  .footer-message {
+    font-size: 2.25rem;
+  }
+}
+
+.heart-glow {
+  display: inline-block;
+  animation: heartPulse 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px var(--color-accent-hot)) drop-shadow(0 0 20px var(--color-accent));
+}
+
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px var(--color-accent-hot)) drop-shadow(0 0 20px var(--color-accent));
+  }
+  50% {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 16px var(--color-accent-hot)) drop-shadow(0 0 36px var(--color-accent));
+  }
+}
+
+/* ---------- Selection Color ---------- */
+::selection {
+  background: var(--color-rose-surface);
+  color: white;
+}
+
+/* ---------- Scrollbar Styling ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(233, 30, 99, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(233, 30, 99, 0.4);
+}
